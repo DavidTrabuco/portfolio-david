@@ -7,11 +7,20 @@ import {
 import { SiTailwindcss, SiSwagger, SiNestjs, SiTypescript, SiDotnet } from "react-icons/si";
 import {TbBrandCSharp } from "react-icons/tb"
 import { TechStyles  } from "./style";
+import { FaFigma } from "react-icons/fa";
 
 const tecnologias = [
   {
-    nome: "Java POO",
-    icone: <FaJava className={TechStyles.icone} style={{ color: "#5b87d2" }} />,
+    nome: "Figma",
+    icone: <FaFigma className={TechStyles.icone} style={{ color: "#F24E1E" }} />
+  },
+  {
+    nome: "React",
+    icone: <FaReact className={TechStyles.icone} style={{ color: "#61DBFB" }} />,
+  },
+  {
+    nome: "Tailwind CSS",
+    icone: <SiTailwindcss className={TechStyles.icone} style={{ color: "#38BDF8" }} />,
   },
   {
     nome: "HTML5",
@@ -40,14 +49,6 @@ const tecnologias = [
     {
     nome: ".NET",
     icone: <SiDotnet className={TechStyles.icone} style={{ color: "#512BD4" }} />,
-  },
-  {
-    nome: "React",
-    icone: <FaReact className={TechStyles.icone} style={{ color: "#61DBFB" }} />,
-  },
-  {
-    nome: "Tailwind CSS",
-    icone: <SiTailwindcss className={TechStyles.icone} style={{ color: "#38BDF8" }} />,
   },
   {
     nome: "Git & GitHub",

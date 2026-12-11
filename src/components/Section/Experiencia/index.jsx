@@ -11,10 +11,10 @@ export default function Experiencia() {
             cargo: "Desenvolvedor Front-End / Design",
             periodo: "05/2026  - até o  momento",
             descricao: [
+                "Idealizo e planejo a estrutura das interfaces antes de implementá-las.",
+                "Faço a organização e implementação das interfaces de usuário, garantindo uma experiência consistente e responsiva.",
                 "Integro telas com APIs REST, tratando estados de carregamento, erros (400, 401, 403, 500) e validação de dados.",
-                "Implemento fluxos de autenticação no front, como login, rotas protegidas e envio de token ou cookie nas requisições.",
                 "Defino com o time de back- end os contratos das APIs: quais campos cada endpoint recebe e devolve.",
-                "Leio a documentação das APIs no Swagger e testo endpoints antes de integrá - los à interface.",
                 "Investigo bugs na fronteira entre front e back, identificando se a falha está na tela ou na resposta da API."
 
             ]
