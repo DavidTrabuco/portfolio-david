@@ -53,6 +53,29 @@ O projeto foi desenvolvido com foco em responsividade, garantindo uma boa experi
  
 ---
  
+## ▶️ Como rodar
+
+```bash
+npm install
+npm run dev
+```
+
+Outros comandos: `npm run build` (gera a versão de produção), `npm run preview` (serve a versão gerada) e `npm run lint`.
+
+---
+
+## ➕ Como adicionar um projeto
+
+Todos os projetos estão em `src/share/projetos.js`. Para incluir um, acrescente um item ao array com `id`, `titulo`, `descricao`, `link` e, se houver, `imagem`, `stack` e `site`. A seção Projetos monta os cards a partir dessa lista. Os campos estão explicados no comentário no topo do arquivo.
+
+---
+
+## 🎨 Design
+
+O visual é uma folha de desenho técnico. As decisões estão em `DESIGN.md`, e as cores e fontes ficam como tokens em `src/index.css`.
+
+---
+
 ## 📁 Estrutura do Projeto
  
 <img width="1834" height="911" alt="image" src="https://github.com/user-attachments/assets/5663e1c2-2184-4e55-aac5-2340dbdb56cc" />
