@@ -10,13 +10,13 @@
 //   imagem     (opcional) captura de tela; sem ela o card usa a capa com o título e a stack
 //   site       (opcional) link do deploy
 //   link       repositório no GitHub
-import ImagemApple from "./Projetos/Projeto_Apple.png";
-import ImagemGerador from "./Projetos/Gerador.png";
-import ImagemPizzaria from "./Projetos/PizzariaATT.png";
-import ImagemA3 from "./Projetos/ProjetoA3.png";
-import ImagemBarber from "./Projetos/barberstudios.png";
-import ImagemCisco from "./Projetos/Cisco.png";
-import ImagemAgenteIA from "./Projetos/AgenteIA.png";
+import ImagemApple from "./Projetos/Projeto_Apple.webp";
+import ImagemGerador from "./Projetos/Gerador.webp";
+import ImagemPizzaria from "./Projetos/PizzariaATT.webp";
+import ImagemA3 from "./Projetos/ProjetoA3.webp";
+import ImagemBarber from "./Projetos/barberstudios.webp";
+import ImagemCisco from "./Projetos/Cisco.webp";
+import ImagemAgenteIA from "./Projetos/AgenteIA.webp";
 
 export const projetos = [
   {

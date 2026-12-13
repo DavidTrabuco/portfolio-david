@@ -1,9 +1,7 @@
-
 import { ExperienciaStyles } from "./style";
+import TituloSecao from "../../TituloSecao/index";
 
 export default function Experiencia() {
-
-
 
     const experiencia = [
         {
@@ -22,32 +20,25 @@ export default function Experiencia() {
         },
     ];
     return (
-        <section className={ExperienciaStyles.section}>
+        <section id="Experience" aria-labelledby="titulo-experiencia" className={ExperienciaStyles.section}>
             <div className={ExperienciaStyles.container}>
 
-                <div className={ExperienciaStyles.containerTopo}>
-                    <h2 className={ExperienciaStyles.titulo}>
-                        Minhas <span className={ExperienciaStyles.textodestaque}>Experiências</span>
-                    </h2>
-                    <div className={ExperienciaStyles.divider}></div>
-                </div>
+                <TituloSecao id="titulo-experiencia" antes="Minhas" destaque="Experiências" />
 
                 <div className={ExperienciaStyles.containerEmpresas}>
-                    {experiencia.map((item, index) => (
-                        <div key={index} className={ExperienciaStyles.card}>
+                    {experiencia.map((item) => (
+                        <article key={item.empresa} className={ExperienciaStyles.card}>
                             <div className={ExperienciaStyles.cabecalhoCard}>
-                                <div>
-                                    <h3 className={ExperienciaStyles.empresa}>{item.empresa}</h3>
-                                    <p className={ExperienciaStyles.cargo}>{item.cargo}</p>
-                                </div>
+                                <h3 className={ExperienciaStyles.empresa}>{item.empresa}</h3>
+                                <p className={ExperienciaStyles.cargo}>{item.cargo}</p>
                                 <span className={ExperienciaStyles.periodo}>{item.periodo}</span>
                             </div>
                             <ul className={ExperienciaStyles.descricao}>
-                                {item.descricao.map((desc, i) => (
-                                    <li key={i}>{desc}</li>
+                                {item.descricao.map((desc) => (
+                                    <li key={desc}>{desc}</li>
                                 ))}
                             </ul>
-                        </div>
+                        </article>
                     ))}
                 </div>
 

@@ -1,28 +1,33 @@
- 
 export const CabeçalhoStyles = {
-  section: "relative bg-black w-full overflow-hidden",
- 
-  // Brilho de fundo sutil atrás do título
-  glow: "absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-blue-700/20 rounded-full blur-3xl pointer-events-none",
- 
-  container: "relative z-10 py-16 px-4 mx-auto max-w-screen-xl text-center lg:py-28 lg:px-12",
- 
-  // Badge de boas vindas
-  badge: "inline-flex items-center gap-2 bg-white/5 border border-white/10 text-gray-400 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8",
- 
-  badgeDot: "w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse",
- 
-  titulo: "mb-6 mt-4 text-4xl font-extrabold tracking-tight leading-tight text-white md:text-5xl lg:text-6xl",
- 
-  tituloDestaque: "text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400",
- 
-  divider: "w-12 h-0.5 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full mx-auto mb-6",
- 
-  descricao: "mb-10 text-lg font-normal text-gray-400 lg:text-xl sm:px-16 xl:px-48 leading-relaxed",
- 
-  redesLabel: "block font-semibold text-gray-500 uppercase tracking-widest text-xs mb-6",
- 
-  redesLista: "flex justify-center items-center gap-8 mt-2",
- 
-  redesLink: "group flex items-center justify-center w-12 h-12 rounded-xl bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:bg-blue-500/20 hover:border-blue-500/40 transition-all duration-300 hover:-translate-y-1",
+  section: "w-full bg-papel",
+
+  container: "mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12",
+
+  // Moldura da folha: duas colunas e a faixa de bloco de título embaixo
+  moldura: "border-2 border-tinta",
+
+  grade: "grid lg:grid-cols-[minmax(0,1fr)_24rem]",
+
+  texto: "flex flex-col justify-center gap-6 p-6 sm:p-10 lg:p-14",
+
+  titulo: "font-display text-[clamp(3.25rem,9vw,6rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.01em] text-tinta",
+
+  tituloDestaque: "text-azul",
+
+  descricao: "max-w-[34rem] text-lg leading-relaxed text-tinta-suave sm:text-xl",
+
+  redesLabel: "font-mono text-xs uppercase tracking-widest text-tinta-suave",
+
+  redesLista: "flex items-center gap-3",
+
+  redesLink: "flex h-12 w-12 items-center justify-center border-2 border-tinta text-tinta transition-colors duration-200 hover:bg-azul hover:text-branco hover:border-azul",
+
+  retrato: "border-t-2 border-tinta p-6 lg:border-l-2 lg:border-t-0",
+
+  // Bloco de título da folha
+  carimbo: "grid border-t-2 border-tinta sm:grid-cols-2 lg:grid-cols-4",
+  carimboCelula: "flex flex-col gap-1 border-b border-tinta p-4 last:border-b-0 sm:odd:border-r sm:nth-[n+3]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0",
+  carimboRotulo: "font-mono text-[0.7rem] uppercase tracking-widest text-tinta-suave",
+  carimboValor: "flex items-center gap-2 font-display text-xl font-semibold uppercase tracking-wide text-tinta",
+  carimboPonto: "h-2 w-2 bg-azul",
 };

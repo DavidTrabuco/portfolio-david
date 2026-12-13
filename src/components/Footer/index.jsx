@@ -1,6 +1,6 @@
 import { FaInstagram, FaGithub, FaDiscord } from "react-icons/fa";
 import { FooterStyles } from "./style";
-import PhotoLogo from "../../share/Logo/Logo minimalista _Dev Trabuco_.png";
+import PhotoLogo from "../../share/Logo/LogoRodape.webp";
  
 const redes = [
   {
@@ -15,23 +15,22 @@ const redes = [
   },
   {
     nome: "Discord",
-    href: "discord.com/app",
+    href: "https://discord.com/app",
     icone: <FaDiscord size={16} />,
   },
 ];
  
 const navLinks = [
-  { nome: "Home", href: "#Home" },
+  { nome: "Início", href: "#Home" },
   { nome: "Sobre", href: "#About" },
-  { nome: "Tecnologias", href: "#Tech" },
   { nome: "Projetos", href: "#Projects" },
+  { nome: "Tecnologias", href: "#Tech" },
+  { nome: "Experiência", href: "#Experience" },
 ];
  
 export default function Footer() {
   return (
-    <footer id="Contacts" className={FooterStyles.footer}>
- 
-      <div className={FooterStyles.glow} />
+    <footer id="Contacts" aria-label="Contato" className={FooterStyles.footer}>
  
       <div className={FooterStyles.container}>
  
@@ -74,11 +73,11 @@ export default function Footer() {
  
           <span className={FooterStyles.copyright}>
             © 2025–2026{" "}
-            <a href="#" className={FooterStyles.copyrightLink}>David Trabuco ™</a>
+            <a href="#Home" className={FooterStyles.copyrightLink}>David Trabuco ™</a>
             . All Rights Reserved.
           </span>
  
-          <nav className={FooterStyles.navWrapper}>
+          <nav className={FooterStyles.navWrapper} aria-label="Rodapé">
             {navLinks.map((link, index) => (
               <a key={index} href={link.href} className={FooterStyles.navLink}>
                 {link.nome}
