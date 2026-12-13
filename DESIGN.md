@@ -8,7 +8,7 @@ O site é uma ficha técnica de engenharia: moldura de tinta, grade de linhas fi
 
 ## Cor
 
-Estratégia: **Committed**, com um único ultramarino saturado em campos inteiros (a faixa do Sobre e as capas das APIs).
+Estratégia: **Committed**, com um único azul-marinho fechado em campos inteiros (a faixa do Sobre e as capas das APIs).
 
 | Token | Valor | Uso |
 |---|---|---|
@@ -16,8 +16,8 @@ Estratégia: **Committed**, com um único ultramarino saturado em campos inteiro
 | `papel-2` | `#e4e6df` | fundo atrás de imagens |
 | `tinta` | `#12151c` | texto, bordas e rodapé |
 | `tinta-suave` | `#3d4451` | texto secundário |
-| `azul` | `#1b3bff` | destaque, links, campos de cor |
-| `azul-escuro` | `#0f24b8` | hover do azul |
+| `azul` | `#1f3a5f` | destaque, links, campos de cor |
+| `azul-escuro` | `#14294a` | hover do azul |
 | `branco` | `#ffffff` | texto sobre azul |
 
 Cor só entra por token. Não há gradiente, vidro nem brilho borrado.
