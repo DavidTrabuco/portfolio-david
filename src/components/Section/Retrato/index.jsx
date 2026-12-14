@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { RetratoStyles as S } from "./style";
-import Photo1 from "../../../share/o/Photo1.webp";
+import FotoDavid from "../../../share/o/FotoDavid.webp";
 import Photo2 from "../../../share/o/Photo2.webp";
 import Photo3 from "../../../share/o/Photo3.webp";
 
 const imagens = [
-  { src: Photo1, alt: "David - estilo comic" },
+  // `posicao` guarda o foco do enquadramento: nesta foto, vertical, o rosto fica na parte de cima.
+  { src: FotoDavid, alt: "David sorrindo, de óculos e camisa polo preta", posicao: "50% 12%" },
   { src: Photo2, alt: "David - foto profissional" },
   { src: Photo3, alt: "David - terceira foto" },
 ];
@@ -28,6 +29,7 @@ export default function Retrato() {
             alt={img.alt}
             className={`${S.imagem} ${index === ativo ? "opacity-100" : "opacity-0"}`}
             aria-hidden={index !== ativo}
+            style={{ objectPosition: img.posicao }}
             draggable={false}
             loading={index === 0 ? "eager" : "lazy"}
           />
