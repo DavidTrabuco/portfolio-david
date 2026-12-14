@@ -25,7 +25,7 @@ export default function Cabecalho() {
 
               <p className={S.descricao}>
                 Fique à vontade para explorar, interagir e, se quiser trocar uma ideia
-                ou colaborar, a porta está sempre aberta. 🚀
+                ou colaborar, a porta está sempre aberta. 
               </p>
 
               <span className={S.redesLabel}>Redes Sociais</span>
