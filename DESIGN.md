@@ -1,56 +1,53 @@
 # Design
 
-Sistema visual do portfólio de David Trabuco: uma **folha de desenho técnico**. Registro do que foi construído, não uma proposta. Os tokens vivem em `src/index.css`.
+Opção B do portfólio de David Trabuco: uma **prancheta de design**. Registro do que foi construído, não uma proposta. Os tokens vivem em `src/index.css`. A opção A (ficha técnica) está na branch `feat/dados-unicos-e-redesign`.
 
 ## Ideia
 
-O site é uma ficha técnica de engenharia: moldura de tinta, grade de linhas finas, bloco de título e tabelas de especificação. Recusa o visual escuro com azul e brilho que todo template de dev usa.
+Cada seção é um frame em uma tela de pontos, com o nome em cinza acima, como no Figma. Os projetos são telas na prancheta. Recusa o visual escuro com brilho de template de dev e também o papel técnico da opção A.
 
 ## Cor
 
-Estratégia: **Committed**, com um único azul-marinho fechado em campos inteiros (a faixa do Sobre e as capas das APIs).
+Estratégia: **Restrained**, com um único violeta escuro para seleção, links e tags.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `papel` | `#f1f2ee` | fundo da página |
-| `papel-2` | `#e4e6df` | fundo atrás de imagens |
-| `tinta` | `#12151c` | texto, bordas e rodapé |
-| `tinta-suave` | `#3d4451` | texto secundário |
-| `azul` | `#1f3a5f` | destaque, links, campos de cor |
-| `azul-escuro` | `#14294a` | hover do azul |
-| `branco` | `#ffffff` | texto sobre azul |
+| `canvas` | `#e8e9ec` | tela de fundo, com grade de pontos (`ponto` `#c3c6cc`) |
+| `quadro` | `#ffffff` | frames e cards |
+| `superficie` | `#f4f4f6` | painéis, tecnologias, estatísticas |
+| `linha` | `#d3d5da` | bordas de 1px |
+| `tinta` | `#1a1c20` | texto e barras escuras |
+| `tinta-suave` | `#474c55` | texto secundário |
+| `rotulo` | `#565b65` | rótulo de frame |
+| `acento` | `#4c34b5` | seleção, links, destaque |
+| `acento-escuro` | `#392891` | hover |
+| `acento-claro` | `#ece9fa` | chips e capas de API |
 
-Cor só entra por token. Não há gradiente, vidro nem brilho borrado.
+Cor só entra por token. Sem gradiente, vidro nem brilho.
 
 ## Tipografia
 
 Hospedada em `src/share/fonts/`.
 
-- **Barlow Condensed** (600, 700, 800): títulos e rótulos, em caixa alta.
-- **Barlow** (400, 500, 600): texto corrido.
-- **JetBrains Mono** (400, 500): só para dados: stack, rótulos do bloco de título, contador, nome do autor.
+- **Bricolage Grotesque** (600, 700, 800): títulos.
+- **Hanken Grotesk** (400, 500, 600): texto e interface.
+- **Spline Sans Mono** (400, 500): só para dados (contador, nome do autor, estatísticas, capa das APIs).
 
-Título principal: `clamp(3.25rem, 9vw, 6rem)`, altura de linha 0.92.
-
-## Forma e materiais
-
-- Linhas de 2px em tinta para a moldura e as divisões de seção; 1px para as células de tabela.
-- Sem sombra, sem cantos arredondados, sem sobreposição de camadas.
-- Marcas de canto no retrato, como em um quadro de desenho.
-- Células de grade feitas com bordas de 1px; a moldura esconde a última coluna e linha de bordas.
+Título principal: `clamp(2.5rem, 6vw, 4.5rem)`, altura de linha 0.98.
 
 ## Componentes
 
-- **Bloco de título** (herói): quatro células (Documento, Autor, Função, Status) sob a moldura.
-- **Tabela de especificação**: estatísticas do Sobre.
-- **Lista de materiais**: tecnologias, ícones em tinta.
-- **Card de projeto**: imagem ou capa azul com a stack, título, descrição e dois links.
-- **Título de seção**: `TituloSecao`, com a palavra de destaque em azul sólido.
+- **Quadro**: frame com rótulo acima e quatro alças de seleção que surgem no hover e no foco.
+- **Chips**: componentes com losango violeta (Portfólio Pessoal, Disponível para oportunidades, tags de stack).
+- **Etiqueta de cursor**: o nome do autor apontando para o título.
+- **Painel de propriedades**: estatísticas do Sobre.
+- **Painel de ativos**: tecnologias, um bloco por item.
+- **Barra de ferramentas**: navegação fixa, escura, com o logo sobre um selo claro.
 
 ## Movimento
 
-Um único momento: a entrada do título da primeira tela (`.revelar`). Fica desligado com `prefers-reduced-motion`. O resto são trocas de cor de 200ms no hover.
+Um único momento: a entrada do título (`.revelar`), desligada com `prefers-reduced-motion`. O resto são trocas de cor de 200ms.
 
 ## Acessibilidade
 
-Foco visível de 3px em azul, alvos de toque de pelo menos 44px, `lang="pt-BR"`, seções com `aria-labelledby`, links de projeto com nome do projeto no rótulo, carrossel e menu com rótulos e estado.
+Foco visível de 2px em violeta, alvos de toque de pelo menos 44px, `lang="pt-BR"`, seções com `aria-labelledby`, rótulos decorativos com `aria-hidden`, links de projeto com o nome do projeto no rótulo.

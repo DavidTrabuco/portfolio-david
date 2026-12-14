@@ -1,8 +1,9 @@
 import { SobreMimStyles as styles } from "./style";
+import Quadro from "../../Quadro/index";
 
 export default function SobreMim() {
   return (
-    <section id="About" aria-labelledby="titulo-sobre" className={styles.section}>
+    <Quadro id="About" nome="Sobre" rotuloDe="titulo-sobre">
       <div className={styles.container}>
 
         <h2 id="titulo-sobre" className={styles.titulo}>DEV WEB</h2>
@@ -36,6 +37,6 @@ export default function SobreMim() {
 
         </div>
       </div>
-    </section>
+    </Quadro>
   );
 }

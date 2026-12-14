@@ -1,5 +1,5 @@
 export const TituloSecaoStyles = {
-  wrapper: "mb-10 border-b-2 border-tinta pb-4 lg:mb-14",
-  titulo: "font-display text-[clamp(2.5rem,6vw,4rem)] font-extrabold uppercase leading-none tracking-[-0.01em] text-tinta",
-  destaque: "text-azul",
+  wrapper: "mb-8 lg:mb-10",
+  titulo: "font-display text-[clamp(2.25rem,5vw,3.5rem)] font-extrabold leading-none tracking-[-0.02em] text-tinta",
+  destaque: "text-acento",
 };

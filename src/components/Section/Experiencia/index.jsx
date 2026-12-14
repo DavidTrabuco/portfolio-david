@@ -1,4 +1,5 @@
 import { ExperienciaStyles } from "./style";
+import Quadro from "../../Quadro/index";
 import TituloSecao from "../../TituloSecao/index";
 
 export default function Experiencia() {
@@ -20,7 +21,7 @@ export default function Experiencia() {
         },
     ];
     return (
-        <section id="Experience" aria-labelledby="titulo-experiencia" className={ExperienciaStyles.section}>
+        <Quadro id="Experience" nome="Experiência" rotuloDe="titulo-experiencia">
             <div className={ExperienciaStyles.container}>
 
                 <TituloSecao id="titulo-experiencia" antes="Minhas" destaque="Experiências" />
@@ -43,6 +44,6 @@ export default function Experiencia() {
                 </div>
 
             </div>
-        </section>
+        </Quadro>
     );
 }

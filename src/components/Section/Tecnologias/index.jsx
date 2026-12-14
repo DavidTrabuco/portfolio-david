@@ -4,6 +4,7 @@ import {
 import { SiTailwindcss, SiSwagger, SiTypescript, SiDotnet } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
 import { TechStyles as S } from "./style";
+import Quadro from "../../Quadro/index";
 import TituloSecao from "../../TituloSecao/index";
 
 // Os ícones herdam a cor do texto (tinta): as cores de marca estavam sem contraste no fundo escuro.
@@ -25,12 +26,11 @@ const tecnologias = [
 
 export default function Tech() {
   return (
-    <section id="Tech" aria-labelledby="titulo-tecnologias" className={S.section}>
-      <div className={S.container}>
+    <Quadro id="Tech" nome="Tecnologias" rotuloDe="titulo-tecnologias">
+      <div className={S.moldura}>
 
         <TituloSecao id="titulo-tecnologias" antes="Linguagens &" destaque="Tecnologias" />
 
-        <div className={S.moldura}>
         <ul className={S.grid}>
           {tecnologias.map((tech) => (
             <li key={tech.nome} className={S.card}>
@@ -41,9 +41,8 @@ export default function Tech() {
             </li>
           ))}
         </ul>
-        </div>
 
       </div>
-    </section>
+    </Quadro>
   );
 }

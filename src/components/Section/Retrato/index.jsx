@@ -34,10 +34,6 @@ export default function Retrato() {
             loading={index === 0 ? "eager" : "lazy"}
           />
         ))}
-        <span className={`${S.marca} ${S.marcaSE}`} />
-        <span className={`${S.marca} ${S.marcaSD}`} />
-        <span className={`${S.marca} ${S.marcaIE}`} />
-        <span className={`${S.marca} ${S.marcaID}`} />
       </div>
 
       <div className={S.controles}>

@@ -1,39 +1,45 @@
 export const ProjetosStyles = {
-  section: "w-full border-t-2 border-tinta bg-papel",
+  // Cada projeto é um frame próprio na prancheta
+  wrapper: "mx-auto w-full max-w-[1200px] px-4 py-6 sm:px-8 lg:py-8",
 
-  container: "mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24",
+  moldura: "p-6 sm:p-10 lg:p-14",
 
-  // Linhas de 1px entre os cards vêm do fundo de tinta aparecendo pelo gap
-  grid: "grid gap-px border-2 border-tinta bg-tinta lg:grid-cols-2",
+  grid: "grid gap-x-6 gap-y-8 lg:grid-cols-2",
 
-  card: "flex flex-col bg-papel",
+  cardWrapper: "group/quadro flex flex-col",
 
-  imagemWrapper: "aspect-[16/9] w-full overflow-hidden border-b border-tinta bg-papel-2",
+  rotulo: "mb-2 flex items-center gap-1.5 font-sans text-sm font-semibold text-rotulo transition-colors duration-200 group-hover/quadro:text-acento group-focus-within/quadro:text-acento",
+
+  card: "relative flex flex-1 flex-col border border-linha bg-quadro transition-colors duration-200 group-hover/quadro:border-acento group-focus-within/quadro:border-acento",
+
+  imagemWrapper: "aspect-[16/9] w-full overflow-hidden border-b border-linha bg-superficie",
 
   imagem: "h-full w-full object-cover",
 
-  // Capa dos projetos sem imagem (APIs)
-  capaApi: "flex h-full w-full flex-col items-center justify-center gap-4 bg-azul px-6 text-branco",
+  // Capa dos projetos sem imagem (APIs): tags no estilo de componente
+  capaApi: "flex h-full w-full flex-col items-center justify-center gap-4 bg-acento-claro px-6 text-acento-escuro",
 
-  capaApiTitulo: "font-mono text-xl font-medium",
+  capaApiTitulo: "font-mono text-lg font-medium",
 
   capaApiStack: "flex flex-wrap justify-center gap-2",
 
-  capaApiTag: "border border-branco px-2.5 py-1 font-mono text-xs",
+  capaApiTag: "inline-flex items-center gap-1.5 bg-quadro px-2.5 py-1 font-mono text-xs text-tinta",
+
+  capaApiPonto: "h-1.5 w-1.5 rotate-45 bg-acento",
 
   cardBody: "flex flex-1 flex-col gap-4 p-6",
 
-  cardTitulo: "font-display text-3xl font-bold uppercase leading-none tracking-wide text-tinta",
+  cardTitulo: "font-display text-2xl font-bold leading-tight tracking-[-0.01em] text-tinta",
 
   cardDescricao: "flex-1 text-base leading-relaxed text-tinta-suave",
 
-  site: "inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-azul underline underline-offset-4 hover:text-azul-escuro",
+  site: "inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-acento underline underline-offset-4 hover:text-acento-escuro",
 
-  cardFooter: "flex flex-wrap items-center justify-between gap-2 border-t border-tinta pt-3",
+  cardFooter: "flex flex-wrap items-center justify-between gap-2 border-t border-linha pt-3",
 
-  autorNome: "font-mono text-xs uppercase tracking-widest text-tinta-suave",
+  autorNome: "font-mono text-xs text-rotulo",
 
-  link: "inline-flex min-h-11 items-center gap-2 font-semibold text-azul underline underline-offset-4 hover:text-azul-escuro",
+  link: "inline-flex min-h-11 items-center gap-2 font-semibold text-acento underline underline-offset-4 hover:text-acento-escuro",
 
   linkIcone: "h-4 w-4",
 };

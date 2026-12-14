@@ -22,7 +22,7 @@ export default function NavBar() {
       {/* Barra principal */}
       <div className={styles.default}>
 
-        <a href="#Home" aria-label="Dev Trabuco, ir para o início">
+        <a href="#Home" aria-label="Dev Trabuco, ir para o início" className={styles.logoWrapper}>
           <img src={logo} alt="Logo Portfolio" className={styles.NavbarLogo} />
         </a>
 

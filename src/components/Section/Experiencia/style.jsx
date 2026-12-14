@@ -1,11 +1,10 @@
 export const ExperienciaStyles = {
-  section: "w-full border-t-2 border-tinta bg-papel",
-  container: "mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24",
+  container: "p-6 sm:p-10 lg:p-14",
   containerEmpresas: "grid gap-6",
-  card: "grid border-2 border-tinta lg:grid-cols-[20rem_minmax(0,1fr)]",
-  cabecalhoCard: "flex flex-col gap-3 border-b-2 border-tinta p-6 lg:border-b-0 lg:border-r-2",
-  empresa: "font-display text-3xl font-bold uppercase leading-none tracking-wide text-tinta",
+  card: "grid border border-linha lg:grid-cols-[20rem_minmax(0,1fr)]",
+  cabecalhoCard: "flex flex-col gap-3 border-b border-linha bg-superficie p-6 lg:border-b-0 lg:border-r",
+  empresa: "font-display text-2xl font-bold leading-tight tracking-[-0.01em] text-tinta",
   cargo: "text-base font-semibold text-tinta",
-  periodo: "w-fit border border-tinta px-3 py-1 font-mono text-xs text-tinta",
-  descricao: "flex list-disc flex-col gap-3 p-6 pl-10 text-base leading-relaxed text-tinta-suave marker:text-azul lg:p-8 lg:pl-12",
+  periodo: "w-fit bg-acento-claro px-3 py-1 font-mono text-xs text-acento-escuro",
+  descricao: "flex list-disc flex-col gap-3 p-6 pl-10 text-base leading-relaxed text-tinta-suave marker:text-acento lg:p-8 lg:pl-12",
 };
