@@ -10,13 +10,10 @@ export default function SobreMim() {
         <div className={styles.textoWrapper}>
 
           <p className={styles.descricao}>
-            Desenvolvedor Front-end Junior
-            <br />
-            Trabalho com front-end e design no dia a dia e, fora do expediente, construo APIs em ASP.NET Core
-            com PostgreSQL, Docker, autenticação JWT e jobs em background.
-            <br />
-            Atualmente curso Ciência da Computação e
-            entendo os dois lados de uma aplicação: da interface que o usuário vê ao banco de dados que a sustenta.
+            Sou desenvolvedor front-end júnior e trabalho com front-end e design no dia a dia na Prefeitura de Salvador.
+            Hoje estou me aprofundando em interface e design e aprendendo Figma para planejar melhor as telas antes de construí-las.
+            Também já construí APIs em ASP.NET Core com PostgreSQL e Docker, o que me ajuda a conversar com o back-end.
+            Curso Ciência da Computação.
           </p>
 
           <dl className={styles.statsWrapper}>

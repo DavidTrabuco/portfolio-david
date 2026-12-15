@@ -23,7 +23,7 @@ Site estático de página única em português, visto em desktop e celular. Nave
 - Os projetos vivem em `src/share/projetos.js` (fonte única); a seção Projetos é montada a partir dele.
 - Todos os textos e projetos existentes são mantidos como estão. Nada é inventado.
 - O currículo fica em `public/DAVID_TRABUCO_CV.pdf` (botão "Baixar CV" na primeira tela). Não existem e-mail de contato, depoimentos nem métricas além das já exibidas. Não criar.
-- Decisão em aberto: o parágrafo do Sobre mim ainda fala de APIs ASP.NET Core "fora do expediente" e de "entender os dois lados"; David confirma se mantém ou reescreve.
+- Decidido em 15/12/2026: o Sobre mim põe front-end e design na frente e cita as APIs em ASP.NET Core como trabalho já feito.
 - Decisão em aberto: estatísticas "1+ Anos estudando", "10+ Projetos" e "100% Dedicação" ficam como estão.
 
 ## Brand Commitments
