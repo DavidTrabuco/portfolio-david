@@ -72,7 +72,7 @@ Todos os projetos estão em `src/share/projetos.js`. Para incluir um, acrescente
 
 ## 🎨 Design
 
-O visual é uma folha de desenho técnico. As decisões estão em `DESIGN.md`, e as cores e fontes ficam como tokens em `src/index.css`.
+O visual é uma folha de desenho técnico. As decisões estão em `docs/DESIGN.md`, e as cores e fontes ficam como tokens em `src/index.css`.
 
 ---
 
