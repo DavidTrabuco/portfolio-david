@@ -19,6 +19,7 @@ export const CabeçalhoStyles = {
   redesLabel: "font-mono text-xs uppercase tracking-widest text-tinta-suave",
 
   redesLista: "flex items-center gap-3",
+  botaoCv: "mt-6 inline-flex min-h-12 w-fit items-center justify-center border-2 border-azul bg-azul px-6 font-mono text-sm uppercase tracking-widest text-branco transition-colors duration-200 hover:bg-azul-escuro hover:border-azul-escuro",
 
   redesLink: "flex h-12 w-12 items-center justify-center border-2 border-tinta text-tinta transition-colors duration-200 hover:bg-azul hover:text-branco hover:border-azul",
 

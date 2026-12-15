@@ -36,6 +36,15 @@ export default function Cabecalho() {
                   </a>
                 ))}
               </div>
+
+              {/* Arquivo em public/: o nome fixo permite trocar o PDF sem mexer no código */}
+              <a
+                href={`${import.meta.env.BASE_URL}DAVID_TRABUCO_CV.pdf`}
+                download="DAVID_TRABUCO_CV.pdf"
+                className={S.botaoCv}
+              >
+                Baixar CV
+              </a>
             </div>
 
             <div className={S.retrato}>

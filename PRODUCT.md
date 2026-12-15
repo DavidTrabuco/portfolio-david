@@ -22,7 +22,7 @@ Site estático de página única em português, visto em desktop e celular. Nave
 - Stack: Vite, React 19, Tailwind 4, JavaScript (`.jsx`), react-icons. Cada componente tem `index.jsx` e `style.jsx`.
 - Os projetos vivem em `src/share/projetos.js` (fonte única); a seção Projetos é montada a partir dele.
 - Todos os textos e projetos existentes são mantidos como estão. Nada é inventado.
-- Não existem currículo para baixar, e-mail de contato, depoimentos nem métricas além das já exibidas. Não criar.
+- O currículo fica em `public/DAVID_TRABUCO_CV.pdf` (botão "Baixar CV" na primeira tela). Não existem e-mail de contato, depoimentos nem métricas além das já exibidas. Não criar.
 - Decisão em aberto: o parágrafo do Sobre mim ainda fala de APIs ASP.NET Core "fora do expediente" e de "entender os dois lados"; David confirma se mantém ou reescreve.
 - Decisão em aberto: estatísticas "1+ Anos estudando", "10+ Projetos" e "100% Dedicação" ficam como estão.
 
