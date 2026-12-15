@@ -78,7 +78,7 @@ O visual é uma folha de desenho técnico. As decisões estão em `docs/DESIGN.m
 
 ## 📁 Estrutura do Projeto
  
-<img width="1834" height="911" alt="image" src="https://github.com/user-attachments/assets/5663e1c2-2184-4e55-aac5-2340dbdb56cc" />
+><img width="3805" height="1906" alt="image" src="https://github.com/user-attachments/assets/96d8a05f-cc38-4ebf-8d79-26a11b272741" />
 
 ```
 
