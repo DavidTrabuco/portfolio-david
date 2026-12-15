@@ -12,7 +12,7 @@
 //   link       repositório no GitHub
 import ImagemApple from "./Projetos/Projeto_Apple.webp";
 import ImagemGerador from "./Projetos/Gerador.webp";
-import ImagemPizzaria from "./Projetos/PizzariaATT.webp";
+import ImagemPizzaria from "./Projetos/PizzariaHome.webp";
 import ImagemA3 from "./Projetos/ProjetoA3.webp";
 import ImagemBarber from "./Projetos/barberstudios.webp";
 import ImagemCisco from "./Projetos/Cisco.webp";
