@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo ao vivo: clip-path</title>
+<meta name="claude:search" content="Página interativa em português para aprender a propriedade CSS clip-path: recorte retangular com inset, círculo, editor de polígono arrastando pontos, revelação animada em quatro direções e comparação com transform. Mostra o código CSS atualizado ao vivo. Visual de folha técnica em papel e azul.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root { --papel:#f1f2ee; --papel-2:#e4e6df; --tinta:#12151c; --suave:#3d4451; --azul:#1f3a5f; --azul-esc:#14294a; --vermelho:#c1272d;
+    --display:"Barlow Condensed","Arial Narrow",sans-serif; --sans:"Barlow",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--papel); color:var(--tinta); font-family:var(--sans); font-weight:500; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  :focus-visible { outline:3px solid var(--azul); outline-offset:3px; }
+  main { max-width:980px; margin:0 auto; padding:32px 20px 80px; }
+  h1,h2 { font-family:var(--display); font-weight:800; text-transform:uppercase; line-height:1; margin:0; }
+  h1 { font-size:clamp(2.4rem,7vw,4rem); } h2 { font-size:1.9rem; }
+  .kicker { font-family:var(--mono); font-size:.78rem; color:var(--azul); text-transform:uppercase; letter-spacing:.08em; margin:0; }
+  .lead,section>p { color:var(--suave); max-width:66ch; }
+  section { margin-top:56px; border-top:2px solid var(--tinta); padding-top:20px; }
+  code { font-family:var(--mono); font-size:.86em; background:var(--papel-2); padding:1px 5px; }
+  .lab { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:18px; }
+  @media (max-width:760px){ .lab { grid-template-columns:1fr; } }
+  .palco { background:#fff; border:2px solid var(--tinta); display:grid; place-items:center; padding:24px; min-height:300px; }
+  .peca { position:relative; width:min(260px,100%); aspect-ratio:1; }
+  .peca > .fant, .peca > .rec { position:absolute; inset:0; display:grid; place-items:center; text-align:center;
+    background:linear-gradient(135deg,#1f3a5f 0%,#3b6aa8 55%,#f0b429 100%); color:#fff; font-family:var(--display); font-weight:800; font-size:3.4rem; line-height:.9; text-transform:uppercase; }
+  .peca > .fant { opacity:.14; }
+  .peca > .borda { position:absolute; inset:0; border:2px dashed var(--vermelho); pointer-events:none; opacity:.55; }
+  .controles { display:grid; gap:12px; align-content:start; }
+  label { display:grid; gap:3px; font-family:var(--mono); font-size:.8rem; }
+  label output { color:var(--azul); }
+  input[type=range] { width:100%; accent-color:var(--azul); }
+  .chk { display:flex; align-items:center; gap:8px; font-family:var(--sans); font-size:.95rem; }
+  .chk input { width:18px; height:18px; accent-color:var(--azul); }
+  button { font:inherit; font-family:var(--mono); font-size:.8rem; background:var(--azul); color:#fff; border:0; padding:10px 14px; cursor:pointer; text-transform:uppercase; letter-spacing:.05em; }
+  button:hover { background:var(--azul-esc); }
+  button.sec { background:transparent; color:var(--azul); border:2px solid var(--azul); }
+  button.on { background:var(--tinta); border-color:var(--tinta); color:#fff; }
+  .linha { display:flex; flex-wrap:wrap; gap:8px; }
+  pre { margin:16px 0 0; background:var(--tinta); color:#e8ecf5; padding:14px 16px; overflow-x:auto; font-family:var(--mono); font-size:.8rem; line-height:1.6; white-space:pre-wrap; word-break:break-word; }
+  pre .k{color:#9ec1ff} pre .v{color:#ffd479} pre .c{color:#8c97ad}
+  .dica { font-family:var(--mono); font-size:.76rem; color:var(--suave); margin:8px 0 0; }
+
+  /* polígono: alças */
+  .alca { position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:var(--vermelho); border:3px solid #fff; box-shadow:0 0 0 1px var(--vermelho); cursor:grab; touch-action:none; z-index:2; color:#fff; font:700 .62rem var(--mono); display:grid; place-items:center; }
+  .alca:active { cursor:grabbing; }
+
+  /* revelações animadas */
+  .rev { animation:var(--anim) var(--dur) var(--ease) both; }
+  @keyframes r-cima  { from{clip-path:inset(0 0 100% 0)} to{clip-path:inset(0 0 0 0)} }
+  @keyframes r-baixo { from{clip-path:inset(100% 0 0 0)} to{clip-path:inset(0 0 0 0)} }
+  @keyframes r-esq   { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)} }
+  @keyframes r-dir   { from{clip-path:inset(0 0 0 100%)} to{clip-path:inset(0 0 0 0)} }
+  @keyframes r-olho  { from{clip-path:circle(0% at 50% 50%)} to{clip-path:circle(75% at 50% 50%)} }
+  @keyframes r-mov   { from{transform:translateX(-110%)} to{transform:none} }
+  @keyframes r-duplo { from{clip-path:inset(0 0 100% 0);transform:translateY(.4em)} to{clip-path:inset(0 0 0 0);transform:none} }
+  .tira { background:#fff; border:2px solid var(--tinta); padding:16px; overflow:hidden; }
+  .tira .txt { font-family:var(--display); font-weight:800; font-size:clamp(2.2rem,7vw,3.6rem); line-height:1; text-transform:uppercase; color:var(--azul-esc); }
+  .par { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  @media (max-width:600px){ .par { grid-template-columns:1fr; } }
+  .par .cx { background:#fff; border:2px solid var(--tinta); padding:12px; overflow:hidden; }
+  .par .cx > b { font-family:var(--mono); font-size:.72rem; color:var(--azul); font-weight:500; display:block; margin-bottom:6px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Demo ao vivo · CSS do portfólio</p>
+  <h1>clip-path: a tesoura do CSS</h1>
+  <p class="lead">A peça colorida abaixo fica sempre no mesmo lugar. O que muda é o pedaço que aparece. O contorno vermelho tracejado é a caixa real do elemento e o quadrado fantasma é a parte cortada.</p>
+
+  <!-- 1. INSET -->
+  <section>
+    <p class="kicker">Laboratório 1</p>
+    <h2>inset(): cortar pelos lados</h2>
+    <p>Cada controle é <b>quanto cortar</b> de um lado. A ordem no CSS é a mesma do <code>margin</code>: topo, direita, baixo, esquerda.</p>
+    <div class="lab">
+      <div class="palco"><div class="peca"><div class="fant">Clip</div><div class="rec" id="i-rec">Clip</div><div class="borda"></div></div></div>
+      <div class="controles">
+        <label>topo <output id="o-it"></output><input type="range" id="it" min="0" max="100" value="0"></label>
+        <label>direita <output id="o-ir"></output><input type="range" id="ir" min="0" max="100" value="0"></label>
+        <label>baixo <output id="o-ib"></output><input type="range" id="ib" min="0" max="100" value="0"></label>
+        <label>esquerda <output id="o-il"></output><input type="range" id="il" min="0" max="100" value="0"></label>
+        <label>cantos arredondados (round) <output id="o-irr"></output><input type="range" id="irr" min="0" max="50" value="0"></label>
+        <div class="linha">
+          <button class="sec" data-p="0,0,0,0,0">nada cortado</button>
+          <button class="sec" data-p="0,50,0,0,0">metade esquerda</button>
+          <button class="sec" data-p="0,0,100,0,0">tudo cortado</button>
+          <button class="sec" data-p="15,15,15,15,30">cartão redondo</button>
+        </div>
+      </div>
+    </div>
+    <pre id="c-inset"></pre>
+  </section>
+
+  <!-- 2. CIRCLE -->
+  <section>
+    <p class="kicker">Laboratório 2</p>
+    <h2>circle(): recorte redondo</h2>
+    <p><code>circle(raio at x y)</code>. O raio <code>50%</code> desenha o círculo que cabe certinho na peça. Passe de <code>0%</code> até <code>75%</code> e você tem o efeito "olho abrindo" (75% cobre os cantos também).</p>
+    <div class="lab">
+      <div class="palco"><div class="peca"><div class="fant">Clip</div><div class="rec" id="c-rec">Clip</div><div class="borda"></div></div></div>
+      <div class="controles">
+        <label>raio <output id="o-cr"></output><input type="range" id="cr" min="0" max="80" value="50"></label>
+        <label>centro X <output id="o-cx"></output><input type="range" id="cx" min="0" max="100" value="50"></label>
+        <label>centro Y <output id="o-cy"></output><input type="range" id="cy" min="0" max="100" value="50"></label>
+        <div class="linha"><button id="abrir">▶ Abrir como olho</button></div>
+      </div>
+    </div>
+    <pre id="c-circle"></pre>
+  </section>
+
+  <!-- 3. POLYGON -->
+  <section>
+    <p class="kicker">Laboratório 3</p>
+    <h2>polygon(): desenhe com a caneta</h2>
+    <p>Arraste as bolinhas vermelhas. Cada bolinha é um ponto <code>x% y%</code>, ligados na ordem, 1 → 2 → 3 …, com o último fechando de volta no primeiro.</p>
+    <div class="lab">
+      <div class="palco"><div class="peca" id="pol"><div class="fant">Clip</div><div class="rec" id="p-rec">Clip</div></div></div>
+      <div class="controles">
+        <div class="linha">
+          <button class="sec" data-f="tri">triângulo</button>
+          <button class="sec" data-f="hex">hexágono</button>
+          <button class="sec" data-f="ban">banner</button>
+          <button class="sec" data-f="est">estrela</button>
+          <button class="sec" data-f="quad">quadrado</button>
+        </div>
+        <div class="linha"><button id="maisP">+ ponto</button><button class="sec" id="menosP">− ponto</button></div>
+        <p class="dica">Dica: leve dois pontos para o mesmo lugar e veja o recorte "dobrar". Recortes animam bem entre polígonos com o mesmo número de pontos.</p>
+      </div>
+    </div>
+    <pre id="c-poly"></pre>
+  </section>
+
+  <!-- 4. REVELAÇÕES -->
+  <section>
+    <p class="kicker">Laboratório 4</p>
+    <h2>Revelar: o clip-path em movimento</h2>
+    <p>É o mesmo truque do seu <code>.revelar</code>, em outras direções. Clique para tocar. Mude a duração e a curva para ver a diferença.</p>
+    <div class="tira"><div class="txt rev" id="rev-txt" style="--anim:r-cima;--dur:.7s;--ease:cubic-bezier(.16,1,.3,1)">Folha técnica</div></div>
+    <div class="linha" style="margin-top:12px">
+      <button class="sec" data-a="r-cima">de cima ↓</button>
+      <button class="sec" data-a="r-baixo">de baixo ↑</button>
+      <button class="sec" data-a="r-esq">da esquerda →</button>
+      <button class="sec" data-a="r-dir">da direita ←</button>
+      <button class="sec" data-a="r-olho">olho ◉</button>
+    </div>
+    <div class="lab" style="margin-top:14px">
+      <label>duração <output id="o-rd">0.7s</output><input type="range" id="rd" min="0.2" max="3" step="0.1" value="0.7"></label>
+      <label>curva
+        <select id="re" style="font:inherit;font-family:var(--mono);font-size:.8rem;padding:8px;border:2px solid var(--tinta);background:#fff">
+          <option value="cubic-bezier(.16,1,.3,1)">a sua (assenta rápido)</option>
+          <option value="linear">linear (velocidade constante)</option>
+          <option value="cubic-bezier(.42,0,1,1)">ease-in (começa devagar)</option>
+          <option value="cubic-bezier(0,0,.58,1)">ease-out (termina devagar)</option>
+        </select>
+      </label>
+    </div>
+    <pre id="c-rev"></pre>
+  </section>
+
+  <!-- 5. TRANSFORM VS CLIP -->
+  <section>
+    <p class="kicker">Laboratório 5</p>
+    <h2>transform × clip-path × os dois</h2>
+    <p>Mesma duração, mesma curva. O primeiro <b>move</b> o texto, o segundo <b>corta</b>, o terceiro (o seu) faz os dois ao mesmo tempo.</p>
+    <div class="par" id="par">
+      <div class="cx"><b>só transform (desliza)</b><div class="txt2 t1">Folha técnica</div></div>
+      <div class="cx"><b>só clip-path (corta)</b><div class="txt2 t2">Folha técnica</div></div>
+      <div class="cx"><b>os dois (seu .revelar)</b><div class="txt2 t3">Folha técnica</div></div>
+      <div class="cx"><b>sem animação (referência)</b><div class="txt2">Folha técnica</div></div>
+    </div>
+    <div class="linha" style="margin-top:12px"><button id="tocaPar">▶ Tocar os três</button></div>
+    <style>
+      .txt2 { font-family:var(--display); font-weight:800; font-size:2.2rem; line-height:1.05; text-transform:uppercase; color:var(--azul-esc); }
+      .txt2.t1 { animation:r-mov 1s cubic-bezier(.16,1,.3,1) both; }
+      .txt2.t2 { animation:r-cima 1s cubic-bezier(.16,1,.3,1) both; }
+      .txt2.t3 { animation:r-duplo 1s cubic-bezier(.16,1,.3,1) both; }
+    </style>
+  </section>
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const colorir = (s) => s.replace(/(clip-path|animation)/g, '<span class="k">$1</span>');
+
+  /* ---- inset ---- */
+  function inset() {
+    const v = ['it','ir','ib','il'].map(k => +$(k).value), r = +$('irr').value;
+    ['it','ir','ib','il','irr'].forEach(k => $('o-'+k).textContent = $(k).value + '%');
+    const css = 'inset(' + v.map(x => x + '%').join(' ') + (r ? ' round ' + r + '%' : '') + ')';
+    $('i-rec').style.clipPath = css;
+    $('c-inset').innerHTML = colorir('clip-path: ') + '<span class="v">' + css + '</span>;\n<span class="c">/*          topo direita baixo esquerda */</span>';
+  }
+  ['it','ir','ib','il','irr'].forEach(k => $(k).oninput = inset);
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
+    const [t,r,bx,l,rr] = b.dataset.p.split(',');
+    $('it').value=t; $('ir').value=r; $('ib').value=bx; $('il').value=l; $('irr').value=rr; inset();
+  });
+
+  /* ---- circle ---- */
+  function circ() {
+    ['cr','cx','cy'].forEach(k => $('o-'+k).textContent = $(k).value + '%');
+    const css = 'circle(' + $('cr').value + '% at ' + $('cx').value + '% ' + $('cy').value + '%)';
+    $('c-rec').style.animation = 'none';
+    $('c-rec').style.clipPath = css;
+    $('c-circle').innerHTML = colorir('clip-path: ') + '<span class="v">' + css + '</span>;';
+  }
+  ['cr','cx','cy'].forEach(k => $(k).oninput = circ);
+  $('abrir').onclick = () => {
+    const el = $('c-rec');
+    el.style.clipPath = ''; el.style.animation = 'none'; void el.offsetWidth;
+    el.style.animation = 'r-olho 1s cubic-bezier(.16,1,.3,1) both';
+    $('c-circle').innerHTML = colorir('@keyframes olho {\n  from { clip-path: ') + '<span class="v">circle(0% at 50% 50%)</span>; }\n  to   { clip-path: <span class="v">circle(75% at 50% 50%)</span>; }\n}';
+  };
+
+  /* ---- polygon ---- */
+  const FORMAS = {
+    tri:  [[50,0],[100,100],[0,100]],
+    hex:  [[25,0],[75,0],[100,50],[75,100],[25,100],[0,50]],
+    ban:  [[0,0],[100,0],[100,80],[0,100]],
+    est:  [[50,0],[61,35],[98,35],[68,57],[79,91],[50,70],[21,91],[32,57],[2,35],[39,35]],
+    quad: [[0,0],[100,0],[100,100],[0,100]]
+  };
+  let pts = FORMAS.hex.map(p => p.slice());
+  const pol = $('pol');
+  function desenhaPoly() {
+    const css = 'polygon(' + pts.map(p => Math.round(p[0]) + '% ' + Math.round(p[1]) + '%').join(', ') + ')';
+    $('p-rec').style.clipPath = css;
+    $('c-poly').innerHTML = colorir('clip-path: ') + '<span class="v">' + css + '</span>;';
+    pol.querySelectorAll('.alca').forEach(a => a.remove());
+    pts.forEach((p, i) => {
+      const a = document.createElement('div');
+      a.className = 'alca'; a.textContent = i + 1;
+      a.style.left = p[0] + '%'; a.style.top = p[1] + '%';
+      a.onpointerdown = (e) => {
+        a.setPointerCapture(e.pointerId);
+        a.onpointermove = (ev) => {
+          const r = pol.getBoundingClientRect();
+          p[0] = Math.max(0, Math.min(100, (ev.clientX - r.left) / r.width * 100));
+          p[1] = Math.max(0, Math.min(100, (ev.clientY - r.top) / r.height * 100));
+          a.style.left = p[0] + '%'; a.style.top = p[1] + '%';
+          const c = 'polygon(' + pts.map(q => Math.round(q[0]) + '% ' + Math.round(q[1]) + '%').join(', ') + ')';
+          $('p-rec').style.clipPath = c;
+          $('c-poly').innerHTML = colorir('clip-path: ') + '<span class="v">' + c + '</span>;';
+        };
+        a.onpointerup = () => { a.onpointermove = null; };
+      };
+      pol.appendChild(a);
+    });
+  }
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { pts = FORMAS[b.dataset.f].map(p => p.slice()); desenhaPoly(); });
+  $('maisP').onclick = () => {
+    if (pts.length >= 14) return;
+    const a = pts[pts.length - 1], b = pts[0];
+    pts.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); desenhaPoly();
+  };
+  $('menosP').onclick = () => { if (pts.length > 3) { pts.pop(); desenhaPoly(); } };
+
+  /* ---- revelações ---- */
+  let anim = 'r-cima';
+  const FROM = { 'r-cima':'inset(0 0 100% 0)','r-baixo':'inset(100% 0 0 0)','r-esq':'inset(0 100% 0 0)','r-dir':'inset(0 0 0 100%)','r-olho':'circle(0% at 50% 50%)' };
+  const TO = { 'r-olho':'circle(75% at 50% 50%)' };
+  function revCode() {
+    const dur = $('rd').value + 's', ease = $('re').value;
+    $('o-rd').textContent = dur;
+    $('c-rev').innerHTML = colorir('@keyframes ' + anim.replace('r-','revelar-') + ' {\n  from { clip-path: ') + '<span class="v">' + FROM[anim] + '</span>; }\n  to   { clip-path: <span class="v">' + (TO[anim] || 'inset(0 0 0 0)') + '</span>; }\n}\n\n' + colorir('animation: ') + '<span class="v">' + anim.replace('r-','revelar-') + ' ' + dur + ' ' + ease + ' both</span>;';
+  }
+  function tocaRev() {
+    const el = $('rev-txt');
+    el.style.setProperty('--anim', anim);
+    el.style.setProperty('--dur', $('rd').value + 's');
+    el.style.setProperty('--ease', $('re').value);
+    el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    revCode();
+  }
+  document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { anim = b.dataset.a; tocaRev(); });
+  $('rd').oninput = tocaRev; $('re').onchange = tocaRev;
+
+  /* ---- comparação ---- */
+  $('tocaPar').onclick = () => {
+    document.querySelectorAll('#par .t1,#par .t2,#par .t3').forEach(el => {
+      el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    });
+  };
+
+  inset(); circ(); desenhaPoly(); revCode();
+})();
+</script>
+</body>
+</html>
