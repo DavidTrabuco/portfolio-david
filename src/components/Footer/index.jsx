@@ -1,4 +1,4 @@
-import { FaInstagram, FaGithub, FaDiscord } from "react-icons/fa";
+import { FaInstagram, FaGithub, FaLinkedin } from "react-icons/fa";
 import { FooterStyles } from "./style";
 import PhotoLogo from "../../share/Logo/LogoRodape.webp";
  
@@ -14,9 +14,9 @@ const redes = [
     icone: <FaGithub size={16} />,
   },
   {
-    nome: "Discord",
-    href: "https://discord.com/app",
-    icone: <FaDiscord size={16} />,
+    nome: "Linkedin",
+    href: "https://www.linkedin.com/in/david-trabuco/",
+    icone: <FaLinkedin size={16} />,
   },
 ];
  
